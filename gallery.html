@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo, Video &amp; Design | Evan Swope</title>
+  <meta name="description" content="Curated reels, art direction, food photography, portraits, and apparel photography by Evan Swope.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="gallery.css?v=4">
+  <link rel="icon" type="image/png" href="assets/images/favicon2.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon2.png">
+  <link rel="canonical" href="https://evanswope.com/gallery.html" />
+</head>
+<body>
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <filter id="scribble-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise">
+        <animate attributeName="seed" values="1;2;3;4;5" dur="0.5s" calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <linearGradient id="gradient-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7eb3" />
+      <stop offset="100%" stop-color="#ff758c" />
+    </linearGradient>
+    <linearGradient id="gradient-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#21d4fd" />
+      <stop offset="100%" stop-color="#b721ff" />
+    </linearGradient>
+  </svg>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-text">EVAN SWOPE</span>
+        <span class="logo-subtext">CREATIVE &middot; MEDIA &middot; CODE</span>
+      </a>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-links">
+        <a href="gallery.html" class="nav-link is-current">Gallery</a>
+        <a href="index.html#work" class="nav-link">Work</a>
+        <a href="index.html#resume" class="nav-link">Experience</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">Experiments <i class="fa-solid fa-chevron-down" style="font-size:0.8em; margin-left:4px;"></i></a>
+          <div class="dropdown-menu">
+            <a href="experiments.html" class="dropdown-item">Audio / Visual</a>
+            <a href="checked-out.html" class="dropdown-item">Checked Out</a>
+            <a href="past-life.html" class="dropdown-item">Past Lives</a>
+            <a href="sorta.html" class="dropdown-item">Sorta</a>
+          </div>
+        </div>
+        <a href="index.html#contact" class="nav-link btn-contact">Let's Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="gallery.html" class="mobile-nav-link is-current">Gallery</a>
+      <a href="index.html#work" class="mobile-nav-link">Work</a>
+      <a href="index.html#resume" class="mobile-nav-link">Experience</a>
+      <a href="index.html#about" class="mobile-nav-link">About</a>
+      <details class="mobile-nav-group">
+        <summary class="mobile-nav-category">Experiments <i class="fa-solid fa-chevron-down mobile-nav-chevron"></i></summary>
+        <div class="mobile-nav-sublinks">
+          <a href="experiments.html" class="mobile-nav-link mobile-nav-sublink">Audio / Visual</a>
+          <a href="checked-out.html" class="mobile-nav-link mobile-nav-sublink">Checked Out</a>
+          <a href="past-life.html" class="mobile-nav-link mobile-nav-sublink">Past Lives</a>
+          <a href="sorta.html" class="mobile-nav-link mobile-nav-sublink">Sorta</a>
+        </div>
+      </details>
+      <a href="index.html#contact" class="mobile-nav-link btn-contact">Let's Connect</a>
+    </nav>
+  </div>
+
+  <main class="gallery-page-main">
+    <!-- Filterable Photo Gallery -->
+    <section class="gallery-grid-section" aria-label="Curated photo gallery">
+      <div class="gallery-filter-bar" id="gallery-filters" role="group" aria-label="Filter gallery by category"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- Video Reels -->
+    <section class="gallery-reels-section" aria-label="Video reels">
+      <div class="reels-grid" id="gallery-reels-grid"></div>
+    </section>
+
+    <div class="gallery-back-row">
+      <a href="index.html" class="gallery-back-link">&larr; Back to Homepage</a>
+    </div>
+  </main>
+
+  <footer class="site-footer" style="padding: 0.5rem 0.5rem !important; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;">
+    <p class="footer-text">Copyright &copy; 2026 Evan Swope Digital LLC.</p>
+    <svg viewBox="-20 -20 240 140" class="inchworm-svg" style="width: 50px; height: 35px; overflow: visible; flex-shrink: 0;">
+      <path d="M 40 80 C 60 80, 80 75, 100 75 C 120 75, 140 80, 160 80" fill="none" stroke="#ff7eb3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" style="shape-rendering: crispEdges; filter: url(#scribble-filter);">
+        <animate attributeName="d" calcMode="discrete" dur="0.8s" repeatCount="indefinite"
+          values="
+            M 40 80 C 60 80, 80 75, 100 75 C 120 75, 140 80, 160 80;
+            M 50 80 C 70 80, 70 40, 100 40 C 130 40, 130 80, 150 80;
+            M 60 80 C 80 80, 80 20, 100 20 C 120 20, 120 80, 140 80;
+            M 50 80 C 70 80, 70 40, 100 40 C 130 40, 130 80, 150 80
+          " />
+      </path>
+    </svg>
+  </footer>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="g-lightbox" id="g-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="glb-title">
+    <div class="g-lb-backdrop" data-close-glb></div>
+    <div class="g-lb-dialog">
+      <svg class="scribble-outline" aria-hidden="true"><rect /></svg>
+      <div class="g-lb-stage">
+        <button type="button" class="g-lb-nav g-lb-prev" id="glb-prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+        <img id="glb-img" src="" alt="" />
+        <button type="button" class="g-lb-nav g-lb-next" id="glb-next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <aside class="g-lb-info">
+        <div class="g-lb-top">
+          <span class="g-lb-counter" id="glb-counter"></span>
+          <button type="button" class="g-lb-close" id="glb-close" aria-label="Close lightbox"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <span class="g-lb-cat" id="glb-cat"></span>
+        <h2 class="g-lb-title" id="glb-title"></h2>
+        <p class="g-lb-caption" id="glb-caption"></p>
+      </aside>
+    </div>
+  </div>
+
+  <script src="assets/gallery/gallery-data.js"></script>
+  <script src="app.js"></script>
+  <script src="gallery.js?v=3"></script>
+</body>
+</html>
