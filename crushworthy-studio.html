@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crushworthy Studio (Odoo OS) | Evan Swope Case Study</title>
+  <meta name="description" content="How Evan Swope built Crushworthy Studio — a custom web and mobile operations layer on top of Odoo 19 unifying wholesale line sheets, photo & alt-text ops, branded invoicing, mobile receipt scanning, payout reconciliation, and cash forecasting.">
+
+  <!-- Typography matching evanswope.com -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+  <!-- Icon System -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="icon" type="image/png" href="assets/images/favicon2.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon2.png">
+  <link rel="canonical" href="https://evanswope.com/crushworthy-studio" />
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://evanswope.com/crushworthy-studio">
+  <meta property="og:title" content="Crushworthy Studio (Odoo OS) | Evan Swope">
+  <meta property="og:description" content="Turning an occult ERP into tools a small team actually uses. 1:18 narrated walkthrough + feature tour.">
+  <meta property="og:image" content="https://evanswope.com/assets/videos/crushworthy-studio-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crushworthy Studio (Odoo OS) | Evan Swope">
+  <meta name="twitter:description" content="Turning an occult ERP into tools a small team actually uses. 1:18 narrated walkthrough + feature tour.">
+  <meta name="twitter:image" content="https://evanswope.com/assets/videos/crushworthy-studio-poster.jpg">
+
+  <style>
+    .cs-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 6.5rem 1.25rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cs-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--neon-blue);
+      text-decoration: none;
+      margin-bottom: 1.75rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(33, 212, 253, 0.35);
+      background: rgba(17, 17, 17, 0.72);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .cs-back-link:hover {
+      transform: translateX(-3px);
+      border-color: var(--accent-color);
+      color: #fff;
+    }
+
+    /* Hero */
+    .cs-hero {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+    }
+    .cs-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 0.75rem;
+    }
+    .cs-title {
+      font-size: clamp(2.4rem, 6.5vw, 4.7rem);
+      font-weight: 900;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0;
+      letter-spacing: -1.5px;
+    }
+    .cs-marker {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.3rem, 3.2vw, 2.05rem);
+      color: #ff7eb3;
+      margin: 0.9rem 0 1.35rem;
+      transform: rotate(-1.5deg);
+      line-height: 1.25;
+    }
+    .cs-lead {
+      font-family: var(--font-mono);
+      font-size: clamp(0.94rem, 1.5vw, 1.05rem);
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.65;
+      max-width: 760px;
+      margin: 0 auto 1.5rem;
+    }
+    .cs-tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+    .cs-tech-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.36rem 0.8rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Walkthrough Player Facade */
+    .cs-player-card {
+      position: relative;
+      max-width: 1020px;
+      margin: 0 auto 0.85rem;
+      border-radius: 20px;
+      background: #0d0f18;
+      border: 2px solid rgba(255, 126, 179, 0.45);
+      padding: 10px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 126, 179, 0.14);
+    }
+    .cs-player-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d0f18;
+    }
+    .cs-player-facade {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #0d0f18;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .cs-player-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+      filter: brightness(0.92);
+    }
+    .cs-player-facade:hover img {
+      transform: scale(1.02);
+      filter: brightness(1);
+    }
+    .cs-player-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13,15,24,0.12) 0%, rgba(13,15,24,0.22) 55%, rgba(13,15,24,0.78) 100%);
+      pointer-events: none;
+    }
+    .cs-play-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s ease;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+    }
+    .cs-player-facade:hover .cs-play-center {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .cs-play-caption-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.85rem auto 0.75rem;
+    }
+    .cs-play-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(13, 15, 24, 0.86);
+      border: 1.5px solid #ff7eb3;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .cs-play-pill i { color: #ff7eb3; }
+    .cs-player-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+    .cs-demo-note {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.58);
+      margin: 0 auto 4.75rem;
+    }
+
+    /* Section Headings */
+    .cs-section-head {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+    .cs-section-head h2 {
+      font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0 0 0.5rem;
+    }
+    .cs-section-head p {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+    }
+
+    /* Architecture Strip: Chaos -> Studio -> Odoo */
+    .cs-arch {
+      margin-bottom: 5.5rem;
+    }
+    .cs-arch-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1.25fr auto 1fr;
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+    .cs-arch-box {
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem;
+      background: rgba(20, 24, 34, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .cs-arch-box.studio-core {
+      background: linear-gradient(155deg, #FDFEEB 0%, #FBEBD0 55%, #F8C98E 100%);
+      border: 3px solid #21495a;
+      color: #21495a;
+      box-shadow: 0 18px 42px rgba(248, 201, 142, 0.14);
+    }
+    .cs-arch-box.odoo-core {
+      border-color: rgba(33, 212, 253, 0.45);
+      background: rgba(15, 26, 36, 0.92);
+    }
+    .cs-arch-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ff7eb3;
+    }
+    .cs-arch-box.studio-core .cs-arch-label { color: #be185d; }
+    .cs-arch-box.odoo-core .cs-arch-label { color: #67e8f9; }
+    .cs-arch-box h3 {
+      font-size: 1.35rem;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .cs-arch-box.studio-core h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.7rem;
+      color: #21495a;
+    }
+    .cs-arch-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .cs-arch-box.studio-core .cs-arch-list {
+      color: #21495a;
+      font-weight: 700;
+    }
+    .cs-arch-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .cs-arch-list i {
+      width: 16px;
+      text-align: center;
+      color: #ff7eb3;
+      flex-shrink: 0;
+    }
+    .cs-arch-box.studio-core .cs-arch-list i { color: #0f766e; }
+    .cs-arch-box.odoo-core .cs-arch-list i { color: #21d4fd; }
+    .cs-arch-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      color: #ff7eb3;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .cs-arch-arrow i { font-size: 1.35rem; }
+
+    /* Feature Chapters */
+    .cs-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      margin-bottom: 5.5rem;
+    }
+    .cs-chapter {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 2.25rem;
+      align-items: center;
+      padding: 1.85rem;
+      border-radius: 20px;
+      background: #141418;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+    .cs-chapter.is-reversed .cs-chapter-media { order: 2; }
+    .cs-chapter.is-reversed .cs-chapter-copy { order: 1; }
+    .cs-chapter-media {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d0f18;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      aspect-ratio: 16 / 9;
+      z-index: 2;
+    }
+    .cs-chapter-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cs-chapter-copy {
+      position: relative;
+      z-index: 2;
+    }
+    .cs-chapter-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      margin-bottom: 0.45rem;
+    }
+    .cs-chapter-copy h3 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: #fff;
+      line-height: 1.15;
+      margin: 0 0 0.85rem;
+    }
+    .cs-chapter-copy p {
+      font-family: var(--font-mono);
+      font-size: 0.89rem;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0 0 0.85rem;
+    }
+    .cs-chapter-copy p strong { color: #ff7eb3; }
+    .cs-chapter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+    .cs-chapter-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #f8c98e;
+      background: rgba(248, 201, 142, 0.1);
+      border: 1px solid rgba(248, 201, 142, 0.35);
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    /* Engineering & AI Guardrails Grid */
+    .cs-guardrails {
+      margin-bottom: 4.5rem;
+    }
+    .cs-guard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+    .cs-guard-card {
+      background: #141418;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 1.5rem 1.6rem;
+    }
+    .cs-guard-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 126, 179, 0.14);
+      border: 1px solid rgba(255, 126, 179, 0.4);
+      color: #ff7eb3;
+      margin-bottom: 0.85rem;
+      font-size: 1.05rem;
+    }
+    .cs-guard-card.blue .cs-guard-icon {
+      background: rgba(33, 212, 253, 0.12);
+      border-color: rgba(33, 212, 253, 0.4);
+      color: #21d4fd;
+    }
+    .cs-guard-card h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin: 0 0 0.45rem;
+    }
+    .cs-guard-card p {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.76);
+      margin: 0;
+    }
+
+    /* Bottom CTA */
+    .cs-bottom-cta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1rem;
+    }
+    .cs-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--neon-blue);
+      color: var(--neon-blue);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .cs-btn-secondary:hover {
+      background: var(--neon-blue);
+      color: #111;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .cs-arch-grid {
+        grid-template-columns: 1fr;
+      }
+      .cs-arch-arrow i {
+        transform: rotate(90deg);
+      }
+      .cs-chapter {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.25rem;
+      }
+      .cs-chapter.is-reversed .cs-chapter-media { order: 0; }
+      .cs-chapter.is-reversed .cs-chapter-copy { order: 0; }
+    }
+    @media (max-width: 680px) {
+      .cs-main { padding: 5.5rem 1rem 3.5rem; }
+      .cs-guard-grid { grid-template-columns: 1fr; }
+      .cs-play-center svg { width: 62px; height: 62px; }
+      .cs-play-pill { font-size: 0.68rem; padding: 0.34rem 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <filter id="scribble-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise">
+        <animate attributeName="seed" values="1;2;3;4;5" dur="0.5s" calcMode="discrete" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-text">EVAN SWOPE</span>
+        <span class="logo-subtext">CREATIVE &middot; MEDIA &middot; CODE</span>
+      </a>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-links">
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="index.html#work" class="nav-link">Work</a>
+        <a href="index.html#resume" class="nav-link">Experience</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">Experiments <i class="fa-solid fa-chevron-down" style="font-size:0.8em; margin-left:4px;"></i></a>
+          <div class="dropdown-menu">
+            <a href="experiments.html" class="dropdown-item">Audio / Visual</a>
+            <a href="checked-out.html" class="dropdown-item">Checked Out</a>
+            <a href="past-life.html" class="dropdown-item">Past Lives</a>
+            <a href="sorta.html" class="dropdown-item">Sorta</a>
+          </div>
+        </div>
+        <a href="index.html#contact" class="nav-link btn-contact">Let's Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="gallery.html" class="mobile-nav-link">Gallery</a>
+      <a href="index.html#work" class="mobile-nav-link">Work</a>
+      <a href="index.html#resume" class="mobile-nav-link">Experience</a>
+      <a href="index.html#about" class="mobile-nav-link">About</a>
+      <details class="mobile-nav-group">
+        <summary class="mobile-nav-category">Experiments <i class="fa-solid fa-chevron-down mobile-nav-chevron"></i></summary>
+        <div class="mobile-nav-sublinks">
+          <a href="experiments.html" class="mobile-nav-link mobile-nav-sublink">Audio / Visual</a>
+          <a href="checked-out.html" class="mobile-nav-link mobile-nav-sublink">Checked Out</a>
+          <a href="past-life.html" class="mobile-nav-link mobile-nav-sublink">Past Lives</a>
+          <a href="sorta.html" class="mobile-nav-link mobile-nav-sublink">Sorta</a>
+        </div>
+      </details>
+      <a href="index.html#contact" class="mobile-nav-link btn-contact">Let's Connect</a>
+    </nav>
+  </div>
+
+  <main class="cs-main">
+    <a href="index.html#work" class="cs-back-link">
+      <i class="fa-solid fa-arrow-left"></i> Back to Case Studies
+    </a>
+
+    <!-- Hero -->
+    <section class="cs-hero">
+      <span class="cs-kicker">Case Study &middot; Internal Tools &amp; Creative Ops</span>
+      <h1 class="cs-title">Crushworthy Studio</h1>
+      <p class="cs-marker">Turning an occult ERP into tools a small team actually uses.</p>
+      <p class="cs-lead">
+        Enterprise ERPs like Odoo are powerful, but out of the box they feel heavy, fragmented, and punishing for a small apparel team juggling wholesale sales, photos, and bookkeeping. So I built a custom web and mobile operations layer directly on top of Odoo 19&rsquo;s API&mdash;giving creative, ops, and finance one workspace designed around how the business actually runs.
+      </p>
+      <div class="cs-tech-pills">
+        <span class="cs-tech-pill">React + TypeScript</span>
+        <span class="cs-tech-pill">Node / Express</span>
+        <span class="cs-tech-pill">Odoo 19 JSON-2 API</span>
+        <span class="cs-tech-pill">Puppeteer PDF</span>
+        <span class="cs-tech-pill">Gemini Vision</span>
+        <span class="cs-tech-pill">Mobile PWA</span>
+      </div>
+    </section>
+
+    <!-- Narrated Walkthrough Player -->
+    <section aria-label="Narrated Walkthrough Video">
+      <div class="cs-player-card">
+        <svg class="scribble-outline" aria-hidden="true"><rect /></svg>
+        <div class="cs-player-frame" id="walkthrough-frame">
+          <button type="button" class="cs-player-facade" id="walkthrough-play-btn" aria-label="Play 1:18 narrated walkthrough of Crushworthy Studio">
+            <img src="assets/videos/crushworthy-studio-poster.jpg" alt="Crushworthy Studio narrated walkthrough preview" />
+            <span class="cs-player-scrim" aria-hidden="true"></span>
+            <span class="cs-play-center" aria-hidden="true">
+              <svg viewBox="0 0 84 84" width="84" height="84">
+                <circle cx="42" cy="42" r="34" fill="rgba(13,15,24,0.82)" stroke="#ff7eb3" stroke-width="4.5" />
+                <polygon points="34,26 60,42 34,58" fill="#ff7eb3" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="cs-play-caption-bar">
+        <span class="cs-play-pill"><i class="fa-solid fa-volume-high"></i> 1:18 Narrated Walkthrough &middot; Sound On</span>
+        <span class="cs-play-pill" style="border-color: rgba(33,212,253,0.65);"><i class="fa-solid fa-shield-halved" style="color:#21d4fd;"></i> Fictionalized Demo Data</span>
+      </div>
+      <p class="cs-demo-note">All customer names, bank figures, receipt vendors, and costs shown in these videos are fictionalized demo data.</p>
+    </section>
+
+    <!-- Architecture Diagram: Chaos -> Studio -> Odoo -->
+    <section class="cs-arch">
+      <div class="cs-section-head">
+        <h2>How It Fits Together</h2>
+        <p>One calm app layer bridging messy everyday inputs and a strict ERP backend.</p>
+      </div>
+
+      <div class="cs-arch-grid">
+        <div class="cs-arch-box">
+          <span class="cs-arch-label">Messy Inputs</span>
+          <h3>Scattered Real-World Work</h3>
+          <ul class="cs-arch-list">
+            <li><i class="fa-solid fa-file-excel"></i> Outdated price spreadsheets</li>
+            <li><i class="fa-solid fa-file-pdf"></i> Rebuilt-by-hand Adobe PDFs</li>
+            <li><i class="fa-solid fa-receipt"></i> Phone receipt photos &amp; PDFs</li>
+            <li><i class="fa-solid fa-file-csv"></i> 7 different payout CSV formats</li>
+            <li><i class="fa-solid fa-images"></i> Mismatched web &amp; Etsy photos</li>
+          </ul>
+        </div>
+
+        <div class="cs-arch-arrow" aria-hidden="true">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>Standardize</span>
+        </div>
+
+        <div class="cs-arch-box studio-core">
+          <span class="cs-arch-label">Custom App Layer</span>
+          <h3>Crushworthy Studio</h3>
+          <ul class="cs-arch-list">
+            <li><i class="fa-solid fa-wand-magic-sparkles"></i> Line Sheets + Buyer Guardrails</li>
+            <li><i class="fa-solid fa-camera"></i> Photo Cleanup &amp; Alt-Text Auditor</li>
+            <li><i class="fa-solid fa-file-invoice-dollar"></i> Branded Wholesale Invoices &amp; Slips</li>
+            <li><i class="fa-solid fa-mobile-screen-button"></i> /snap Receipt Scanner PWA</li>
+            <li><i class="fa-solid fa-chart-line"></i> Payout Reconciler &amp; Cash Forecast</li>
+          </ul>
+        </div>
+
+        <div class="cs-arch-arrow" aria-hidden="true" style="color: #21d4fd;">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>JSON-2 API</span>
+        </div>
+
+        <div class="cs-arch-box odoo-core">
+          <span class="cs-arch-label">Source of Truth</span>
+          <h3>Odoo 19 Backend</h3>
+          <ul class="cs-arch-list">
+            <li><i class="fa-solid fa-database"></i> Live catalog, pricing &amp; stock</li>
+            <li><i class="fa-solid fa-file-shield"></i> Draft-only vendor bills &amp; JEs</li>
+            <li><i class="fa-solid fa-paperclip"></i> Original scans attached safely</li>
+            <li><i class="fa-solid fa-user-check"></i> Human review before posting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Feature Chapters -->
+    <section class="cs-chapters">
+      <div class="cs-section-head" style="margin-bottom: 0;">
+        <h2>Inside the System</h2>
+        <p>Four short loops showing the workflows built for creative, wholesale, and finance.</p>
+      </div>
+
+      <!-- Chapter 01 -->
+      <article class="cs-chapter">
+        <svg class="scribble-outline" aria-hidden="true"><rect /></svg>
+        <div class="cs-chapter-media">
+          <video src="assets/videos/studio-loop-linesheets.mp4" autoplay loop muted playsinline controls></video>
+        </div>
+        <div class="cs-chapter-copy">
+          <div class="cs-chapter-num">01 &middot; Creative &amp; Wholesale</div>
+          <h3>Live Line Sheets &amp; Nearby-Buyer Guardrails</h3>
+          <p>
+            Instead of rebuilding wholesale catalogs in Adobe every time a price or SKU changes, Studio pulls live products straight from Odoo&rsquo;s API and renders crisp US Letter PDFs through headless Chromium.
+          </p>
+          <p>
+            Because independent shops hate carrying the exact same designs as the boutique down the block, I added <strong>Territory Guard</strong>: pick a nearby stockist and overlapping SKUs immediately flag or hide&mdash;automatically reflowing the pages before export.
+          </p>
+          <div class="cs-chapter-tags">
+            <span>Live Odoo Sync</span>
+            <span>Nearby-Buyer Guardrails</span>
+            <span>Print-Ready PDF</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 02 -->
+      <article class="cs-chapter is-reversed">
+        <svg class="scribble-outline" aria-hidden="true"><rect /></svg>
+        <div class="cs-chapter-media">
+          <video src="assets/videos/studio-loop-channels.mp4" autoplay loop muted playsinline controls></video>
+        </div>
+        <div class="cs-chapter-copy">
+          <div class="cs-chapter-num">02 &middot; Storefront &amp; Brand Polish</div>
+          <h3>Photo Triage, Alt-Text Audits &amp; Branded Invoices</h3>
+          <p>
+            Across our web store and Etsy, messy filenames and generic AI captions hurt both accessibility and search. I built an in-browser photo cleanup and <strong>alt-text standardization tool</strong> that flags raw filenames, blanks, and suspect AI descriptions&mdash;then drafts clean replacements for review before pushing live.
+          </p>
+          <p>
+            On the B2B side, a wholesale mode generates <strong>branded Crushworthy invoices and packing slips</strong> with product thumbnails instead of sterile generic ERP PDFs.
+          </p>
+          <div class="cs-chapter-tags">
+            <span>Photo Quick-Fix Canvas</span>
+            <span>Gemini Vision Alt-Text</span>
+            <span>Branded PDF Invoices</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 03 -->
+      <article class="cs-chapter">
+        <svg class="scribble-outline" aria-hidden="true"><rect /></svg>
+        <div class="cs-chapter-media">
+          <video src="assets/videos/studio-loop-finance.mp4" autoplay loop muted playsinline controls></video>
+        </div>
+        <div class="cs-chapter-copy">
+          <div class="cs-chapter-num">03 &middot; Money &amp; Planning</div>
+          <h3>/snap Receipt PWA, Reconciler &amp; Cash Forecaster</h3>
+          <p>
+            Shoeboxes of faded receipts wreck small-business bookkeeping. I built <strong>/snap</strong>, an installable mobile PWA that perspective-crops, straightens, and reads receipts with Gemini Vision before queuing them into Books as draft vendor bills&mdash;with the original scan attached.
+          </p>
+          <p>
+            Alongside it, a <strong>multi-channel payout reconciler</strong> normalizes messy platform CSVs to <code>$0.00</code> variance, and a seasonal <strong>cash forecaster</strong> helps spot Spring cash crunches before peak event revenue hits.
+          </p>
+          <div class="cs-chapter-tags">
+            <span>Mobile Receipt PWA</span>
+            <span>$0.00 Payout Tie-Outs</span>
+            <span>Scenario Cash Forecast</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 04 -->
+      <article class="cs-chapter is-reversed">
+        <svg class="scribble-outline" aria-hidden="true"><rect /></svg>
+        <div class="cs-chapter-media">
+          <video src="assets/videos/studio-loop-roadmap.mp4" autoplay loop muted playsinline controls></video>
+        </div>
+        <div class="cs-chapter-copy">
+          <div class="cs-chapter-num">04 &middot; Mobile Ops &amp; What&rsquo;s Next</div>
+          <h3>Built Around Real Team Context</h3>
+          <p>
+            A phone-first Home Launcher puts inventory counts, invoice prep, and receipt snapping one tap away at pop-up booths or storage shelves&mdash;while keeping layout-heavy tools cleanly tailored for desktop.
+          </p>
+          <p>
+            Next up on the roadmap: <strong>live inventory decrements</strong> synced back from web and Etsy orders, <strong>velocity-based restock forecasting</strong> that pre-fills draft factory RFQs, and new ways to put our own operational data to work.
+          </p>
+          <div class="cs-chapter-tags">
+            <span>Live Stock Sync</span>
+            <span>Velocity Restock</span>
+            <span>Team-First UX</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Engineering & AI Guardrails -->
+    <section class="cs-guardrails">
+      <div class="cs-section-head">
+        <h2>Practical Guardrails</h2>
+        <p>Using AI and automation responsibly inside a real company&rsquo;s books and brand.</p>
+      </div>
+
+      <div class="cs-guard-grid">
+        <div class="cs-guard-card">
+          <div class="cs-guard-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <h3>Draft-Only Accounting Writes</h3>
+          <p>Every receipt bill and reconciled payout writes to Odoo strictly as a draft with source files attached. Nothing auto-posts blind into live financial ledgers.</p>
+        </div>
+        <div class="cs-guard-card blue">
+          <div class="cs-guard-icon"><i class="fa-solid fa-user-check"></i></div>
+          <h3>Human-in-the-Loop AI Previews</h3>
+          <p>Sync diffs, OCR scans, and drafted alt-text always start unchecked or editable so creative layouts, margins, and brand voice stay under human control.</p>
+        </div>
+        <div class="cs-guard-card blue">
+          <div class="cs-guard-icon"><i class="fa-solid fa-lock"></i></div>
+          <h3>Workspace-Gated Cloud Hosting</h3>
+          <p>Hosted with persistent cloud storage, Google Workspace OAuth access restriction, save-conflict detection, and one-click full ZIP backups.</p>
+        </div>
+        <div class="cs-guard-card">
+          <div class="cs-guard-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+          <h3>Two-Speed UX Design</h3>
+          <p>Desktop-grade editors for catalogs and invoices paired with thumb-friendly mobile flows for warehouse counts, pop-ups, and instant receipt scanning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="cs-bottom-cta">
+      <a href="index.html#work" class="cs-btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Back to Case Studies
+      </a>
+      <a href="experiments.html" class="lab-cta-btn">
+        <span>Explore AI Experiments</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer" style="padding: 0.5rem 0.5rem !important; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;">
+    <p class="footer-text">Copyright &copy; 2026 Evan Swope Digital LLC.</p>
+    <svg viewBox="-20 -20 240 140" class="inchworm-svg" style="width: 50px; height: 35px; overflow: visible; flex-shrink: 0;">
+      <path d="M 40 80 C 60 80, 80 75, 100 75 C 120 75, 140 80, 160 80" fill="none" stroke="#ff7eb3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" style="shape-rendering: crispEdges; filter: url(#scribble-filter);">
+        <animate attributeName="d" calcMode="discrete" dur="0.8s" repeatCount="indefinite"
+          values="
+            M 40 80 C 60 80, 80 75, 100 75 C 120 75, 140 80, 160 80;
+            M 50 80 C 70 80, 70 40, 100 40 C 130 40, 130 80, 150 80;
+            M 60 80 C 80 80, 80 20, 100 20 C 120 20, 120 80, 140 80;
+            M 50 80 C 70 80, 70 40, 100 40 C 130 40, 130 80, 150 80
+          " />
+      </path>
+    </svg>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const playBtn = document.getElementById('walkthrough-play-btn');
+    const frame = document.getElementById('walkthrough-frame');
+    if (playBtn && frame) {
+      playBtn.addEventListener('click', () => {
+        const video = document.createElement('video');
+        video.src = 'assets/videos/crushworthy-studio-walkthrough.mp4';
+        video.poster = 'assets/videos/crushworthy-studio-poster.jpg';
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.className = 'cs-player-video';
+        frame.innerHTML = '';
+        frame.appendChild(video);
+        video.play().catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

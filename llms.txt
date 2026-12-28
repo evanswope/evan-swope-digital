@@ -10,7 +10,7 @@ Evan Swope is a Seattle-based Creative Director and Marketing & Social Director 
   - Grew active wholesale accounts by 350% (from 2 to 9 stores) in six months through cold in-person territory outreach, custom buyer sample packs, and B2B/B2B2C channels.
   - Negotiated and signed the brand's first national distribution agreement after running a COGS analysis to build a distributor catalog of SKUs maintaining a >60% profit margin.
   - Automated the B2B inbound buyer funnel in MailerLite for lead capture and digital line sheets.
-  - Migrated fragmented inventory into Odoo ERP for wholesale fulfillment, margin tracking, and corporate disbursements.
+  - Built **Crushworthy Studio** (`https://evanswope.com/crushworthy-studio`), a custom React/TypeScript/Node web & mobile operations suite on top of Odoo 19 unifying live wholesale line sheets with nearby-buyer SKU guardrails, photo & alt-text standardization, branded wholesale invoicing, a mobile receipt scanner PWA, multi-channel payout reconciliation, and cash forecasting.
   - Built the new e-commerce website and organic social media presence across TikTok, Instagram, X, and Bluesky.
 - **Marx Companies — Creative Director (`Jan 2025 - Present`, Seattle, WA)**:
   - Led brand positioning and creative strategy for specialty food products, contributing to $13.3M in total revenue growth (33% increase) from 2023–2025.
