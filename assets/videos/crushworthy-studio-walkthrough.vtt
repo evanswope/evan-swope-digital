@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00.000 --> 00:03.650
+Getting a single source of truth for a small business is hard,
+
+00:03.800 --> 00:06.650
+but we wanted to try with our ERP Odoo.
+
+00:06.900 --> 00:10.900
+The software is large, often complex, and the rules are occult.
+
+00:11.150 --> 00:13.250
+I had an idea for a better system.
+
+00:13.500 --> 00:19.000
+So I built Crushworthy Studio—a custom app layer on top of Odoo's API.
+
+00:19.150 --> 00:21.300
+It started with wholesale line sheets.
+
+00:21.450 --> 00:28.500
+Instead of rebuilding PDFs in Adobe products every time for every change,
+it pulls live products straight from Odoo.
+
+00:28.750 --> 00:33.050
+And because local shops hate carrying the exact same designs as their neighbors,
+
+00:33.150 --> 00:37.900
+I made guardrails for nearby buyers, and it automatically flags or hides overlapping SKUs
+
+00:37.950 --> 00:41.250
+before exporting a print-ready PDF.
+
+00:41.500 --> 00:46.600
+We added in-browser photo and alt-text standardization tools
+for our web store and Etsy,
+
+00:46.750 --> 00:53.250
+plus a wholesale mode that spits out branded invoices and packing slips
+instead of generic ERP PDFs.
+
+00:53.500 --> 01:00.350
+On the money side, I built an installable phone receipt scanner
+that crops, reads, and drafts expenses into our journals,
+
+01:00.500 --> 01:05.700
+alongside a multi-channel reconciler
+and a financial forecaster to predict cash crunches.
+
+01:05.950 --> 01:08.600
+In the future we're going to be launching even more,
+
+01:08.700 --> 01:13.600
+with live inventory decrements, restock forecasting
+based on historical sales velocity,
+
+01:13.650 --> 01:17.700
+and anything else that makes it easier for our team to use our own data.

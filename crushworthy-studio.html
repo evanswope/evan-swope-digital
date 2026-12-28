@@ -531,7 +531,7 @@
           </button>
         </div>
       </div>
-      <p class="cs-demo-note">1:18 narrated walkthrough (sound on) &middot; All customer names, bank figures, and costs shown are fictionalized demo data.</p>
+      <p class="cs-demo-note">1:18 narrated walkthrough (sound on &middot; CC toggle available) &middot; All customer names, bank figures, and costs shown are fictionalized demo data.</p>
     </section>
 
     <!-- Architecture Diagram -->
@@ -717,6 +717,12 @@
         video.autoplay = true;
         video.playsInline = true;
         video.className = 'cs-player-video';
+        const track = document.createElement('track');
+        track.kind = 'captions';
+        track.srclang = 'en';
+        track.label = 'English';
+        track.src = 'assets/videos/crushworthy-studio-walkthrough.vtt';
+        video.appendChild(track);
         frame.innerHTML = '';
         frame.appendChild(video);
         video.play().catch(() => {});
